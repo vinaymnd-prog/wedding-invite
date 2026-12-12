@@ -85,6 +85,12 @@ color:var(--fg);background:var(--bg);box-shadow:0 -10px 40px #0006,0 0 0 1px #ff
 footer{text-align:center;padding:2.5rem 1rem 3rem;background:var(--maroon);font-family:var(--disp);color:var(--marigold)}
 footer small{display:block;margin-top:.6rem;font-family:var(--body);color:var(--blush);opacity:.75;font-size:.9rem}
 
+/* MAKER CONTACT */
+.maker{margin:2rem auto 0;padding-top:1.6rem;max-width:420px;border-top:1px solid #d9a44155;font-family:var(--body);color:var(--blush)}
+.maker p{font-size:.95rem;opacity:.85}
+.maker a{display:inline-block;margin-top:.7rem;padding:.55rem 1.4rem;border-radius:99px;border:2px solid var(--marigold);color:var(--marigold);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.maker a:hover{background:var(--marigold);color:var(--wine)}
+
 @media (prefers-reduced-motion:reduce){
 *{animation:none!important;scroll-behavior:auto!important}
 .hero-in>*{opacity:1;transform:none}.petal{display:none}
@@ -141,13 +147,18 @@ footer small{display:block;margin-top:.6rem;font-family:var(--body);color:var(--
 <footer>
   Aarav &amp; Ananya
   <small>Aapke aashirvaad ki pratiksha mein, Sharma &amp; Verma parivaar</small>
+  <div class="maker">
+    <p>Aisa hi digital invitation banwana hai? Humse sampark karein.</p>
+    <a id="makerBtn" target="_blank" rel="noopener" href="#">Invite banwane ke liye contact karein</a>
+  </div>
 </footer>
 
 <script>
 /* ====== YAHAN APNI DETAILS BADLEIN ====== */
 const CONFIG = {
   weddingDate: "2027-02-19T19:00:00+05:30",       // countdown ke liye
-  whatsappNumber: "918960758489",                   // country code ke saath, + ke bina
+  whatsappNumber: "918960758489",                   // RSVP ke liye, country code ke saath, + ke bina
+  makerWhatsapp: "918960758489",                    // invite banwane wale contact ka number
   venueMap: "https://www.google.com/maps/search/?api=1&query=Gomti+Nagar+Lucknow",
   events: [
     { cls:"haldi", ico:"🌼", hi:"हल्दी", en:"Haldi Ceremony", date:"Thu, 18 Feb 2027", time:"11:00 AM", venue:"Garden Lawn, The Royal Palace", dress:"Peela ya halke rang", note:"Haldi, hasi-mazaak aur khoob saari masti. Purane kapde bhi chalenge!" },
@@ -177,6 +188,8 @@ document.getElementById("cards").innerHTML = CONFIG.events.map((e,i)=>`
 document.getElementById("mapBtn").href = CONFIG.venueMap;
 document.getElementById("rsvpBtn").href = "https://wa.me/" + CONFIG.whatsappNumber +
   "?text=" + encodeURIComponent("Namaste! Main Aarav & Ananya ki shaadi mein aaunga/aaungi. 🙏");
+document.getElementById("makerBtn").href = "https://wa.me/" + CONFIG.makerWhatsapp +
+  "?text=" + encodeURIComponent("Namaste! Mujhe apni shaadi ka digital invitation banwana hai.");
 
 // Mandala
 (function(){
